@@ -20,7 +20,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px 16px 16px;
+  padding: 64px 16px 16px;  /* espaço pro varal de pisca-pisca */
   color: var(--creme);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
@@ -39,6 +39,7 @@ body {
 }
 
 .titulo {
+  position: relative;
   margin: 0 0 18px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.7rem, 6vw, 2.3rem);
@@ -181,9 +182,6 @@ body {
   opacity: .6;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .luzes i, .anim-revelar { animation: none; }
-}
 
 /* ===== Animações (ligadas por js/animacoes.js) ===== */
 .canvas-neve, .canvas-confete {
@@ -243,9 +241,6 @@ body {
   to { box-shadow: 0 -30px 60px 20px rgba(243, 215, 122, .8); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .presente.balancando, .presente.abrindo .presente-tampa, .presente.abrindo .presente-caixa { animation: none; }
-}
 
 /* ===== Escolha do nome ===== */
 .lista-nomes {
@@ -295,3 +290,113 @@ body {
   opacity: .8;
   cursor: pointer;
 }
+
+/* ===== Varal de pisca-pisca no topo (montado por js/animacoes.js) ===== */
+.varal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 130px;                 /* cabe o fio + bolinhas penduradas */
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;              /* nada vaza pros lados (sem rolagem lateral) */
+}
+.varal svg { position: absolute; top: 0; left: 0; overflow: visible; }
+.varal-fio { fill: none; stroke: #1d2b22; stroke-width: 2.5; }
+.lampada {
+  position: absolute;
+  width: 11px;
+  height: 16px;
+  margin-left: -5.5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--cor);
+  box-shadow: 0 0 10px 3px var(--cor), 0 0 22px 6px color-mix(in srgb, var(--cor) 45%, transparent);
+  animation: pisca 1.5s ease-in-out infinite;
+}
+.lampada::before {                      /* soquete */
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2.5px;
+  width: 6px;
+  height: 5px;
+  border-radius: 1px;
+  background: #3a3a3a;
+}
+@keyframes pisca {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: .25; box-shadow: none; filter: brightness(.7); }
+}
+
+/* Bolinhas de Natal balançando */
+.bolinha {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: var(--fio);
+  background: rgba(212, 175, 55, .7);
+  transform-origin: top center;
+  animation: balancar-bola 3s ease-in-out infinite;
+}
+.bolinha::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .85) 0 12%, var(--cor) 30%, color-mix(in srgb, var(--cor) 60%, #000) 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
+}
+.bolinha::before {                     /* tampinha dourada */
+  content: "";
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 50%;
+  width: 8px;
+  height: 6px;
+  margin-left: -4px;
+  border-radius: 2px;
+  background: var(--dourado);
+  z-index: 1;
+}
+@keyframes balancar-bola {
+  0%, 100% { transform: rotate(9deg); }
+  50% { transform: rotate(-9deg); }
+}
+
+/* Estrelinhas em volta do título */
+.estrelinha {
+  position: absolute;
+  font-size: .5em;
+  color: var(--dourado-claro);
+  text-shadow: 0 0 8px var(--dourado);
+  animation: brilho 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes brilho {
+  0%, 100% { transform: scale(.4) rotate(0); opacity: .2; }
+  50% { transform: scale(1.1) rotate(45deg); opacity: 1; }
+}
+
+/* Botão de revelar pulsando */
+#btn-revelar:not(:disabled) { animation: pulsar 1.8s ease-in-out infinite; }
+@keyframes pulsar {
+  0%, 100% { box-shadow: 0 6px 0 #5e1010, 0 10px 20px rgba(0, 0, 0, .3), 0 0 0 0 rgba(243, 215, 122, .55); }
+  50% { box-shadow: 0 6px 0 #5e1010, 0 10px 20px rgba(0, 0, 0, .3), 0 0 0 12px rgba(243, 215, 122, 0); }
+}
+
+/* Moldura com brilho dourado "respirando" */
+.moldura { animation: brilho-moldura 3s ease-in-out infinite; }
+@keyframes brilho-moldura {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(212, 175, 55, .15), 0 14px 30px rgba(0, 0, 0, .35); }
+  50% { box-shadow: 0 0 0 6px rgba(212, 175, 55, .3), 0 0 28px 4px rgba(243, 215, 122, .35), 0 14px 30px rgba(0, 0, 0, .35); }
+}
+
+/* "Reduzir movimento" no aparelho: mesmas animações, só mais calmas */
+.movimento-calmo .lampada { animation-duration: 3s; }
+.movimento-calmo .bolinha { animation-duration: 6s; }
+.movimento-calmo .estrelinha { animation-duration: 4s; }
