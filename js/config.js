@@ -3,8 +3,8 @@
 // são as regras em firebase/firestore.rules), então pode ficar no repositório.
 
 export const FIREBASE = {
-  projectId: '',
-  apiKey: '',
+  projectId: 'amigo-secreto-bel',
+  apiKey: 'AIzaSyCD381liZ0A-qDEEkJnwUc4EC4cAMc0kdA',
 };
 
 // Quem participa (aparece na tela de escolha). Os PARES ficam só no Firestore.
