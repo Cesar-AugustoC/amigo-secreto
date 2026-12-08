@@ -184,3 +184,65 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .luzes i, .anim-revelar { animation: none; }
 }
+
+/* ===== Animações (ligadas por js/animacoes.js) ===== */
+.canvas-neve, .canvas-confete {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+.canvas-neve { z-index: 0; }
+.canvas-confete { z-index: 10; }
+.cartao, .rodape { position: relative; z-index: 1; }
+
+/* Presente do suspense */
+.presente {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 10px auto 18px;
+}
+.presente-caixa, .presente-tampa {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(90deg, transparent 42%, var(--dourado) 42% 58%, transparent 58%),
+    linear-gradient(180deg, #e53935, var(--vermelho-escuro));
+  border: 2px solid var(--dourado);
+}
+.presente-caixa { bottom: 0; width: 100px; height: 80px; border-radius: 6px; }
+.presente-tampa { bottom: 78px; width: 116px; height: 26px; border-radius: 6px; transform-origin: 0 100%; }
+.presente-tampa::before, .presente-tampa::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 26px;
+  height: 20px;
+  border: 5px solid var(--dourado);
+  border-radius: 50% 50% 0 50%;
+}
+.presente-tampa::before { left: 28px; transform: rotate(-20deg); }
+.presente-tampa::after { right: 28px; transform: scaleX(-1) rotate(-20deg); }
+
+.presente.balancando { animation: balancar .26s ease-in-out infinite; }
+.presente.abrindo .presente-tampa { animation: abrir-tampa .5s ease-out forwards; }
+.presente.abrindo .presente-caixa { animation: brilhar .5s ease-out forwards; }
+
+@keyframes balancar {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-7deg); }
+  75% { transform: rotate(7deg); }
+}
+@keyframes abrir-tampa {
+  to { transform: translate(-30%, -60px) rotate(-35deg); opacity: 0; }
+}
+@keyframes brilhar {
+  to { box-shadow: 0 -30px 60px 20px rgba(243, 215, 122, .8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presente.balancando, .presente.abrindo .presente-tampa, .presente.abrindo .presente-caixa { animation: none; }
+}

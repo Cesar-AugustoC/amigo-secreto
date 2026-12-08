@@ -7,7 +7,7 @@ const FOTO_PADRAO = 'assets/fotos/grupo.jpg';
 const MAPA_FOTOS = 'assets/fotos/fotos.json';
 
 const $ = (id) => document.getElementById(id);
-const TELAS = ['tela-carregando', 'tela-inicial', 'tela-ola', 'tela-revelado', 'tela-ja-aberto', 'tela-erro'];
+const TELAS = ['tela-carregando', 'tela-inicial', 'tela-ola', 'tela-suspense', 'tela-revelado', 'tela-ja-aberto', 'tela-erro'];
 
 function mostrar(idTela) {
   for (const t of TELAS) $(t).hidden = t !== idTela;
@@ -103,12 +103,15 @@ async function iniciar() {
   }
 
   mostrar('tela-ola');
-  $('btn-revelar').addEventListener('click', () => {
-    // Grava a marca ANTES de mostrar o nome.
+  $('btn-revelar').addEventListener('click', async () => {
+    // Grava a marca ANTES de mostrar o nome (mesmo que a animação seja interrompida).
     const gravou = marcarComoAberto(dados.id);
-    $('sorteado').textContent = dados.receiver;
-    $('aviso-sem-trava').hidden = gravou;
+    const sorteado = dados.receiver;
     dados = null;
+    mostrar('tela-suspense');
+    try { await animacoes.antesDeRevelar($('presente')); } catch { /* segue */ }
+    $('sorteado').textContent = sorteado;
+    $('aviso-sem-trava').hidden = gravou;
     mostrar('tela-revelado');
     animacoes.aoRevelar($('sorteado'));
   }, { once: true });
