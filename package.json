@@ -1,0 +1,8 @@
+{
+  "name": "amigo-secreto",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "links": "node scripts/gerar-links.mjs"
+  }
+}

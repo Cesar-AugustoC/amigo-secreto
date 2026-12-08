@@ -1,0 +1,186 @@
+/* ===== Tema natalino ===== */
+:root {
+  --verde: #0b3d2c;
+  --verde-claro: #145a41;
+  --vermelho: #c62828;
+  --vermelho-escuro: #8e1b1b;
+  --dourado: #d4af37;
+  --dourado-claro: #f3d77a;
+  --creme: #fff8e7;
+  --raio: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 16px;
+  color: var(--creme);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(212, 175, 55, .12), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(198, 40, 40, .18), transparent 45%),
+    var(--verde);
+}
+
+[hidden] { display: none !important; }
+
+.cartao {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+}
+
+.titulo {
+  margin: 0 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.7rem, 6vw, 2.3rem);
+  line-height: 1.1;
+  color: var(--dourado-claro);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+}
+.titulo span { display: block; font-size: .6em; color: var(--creme); letter-spacing: .15em; text-transform: uppercase; }
+
+/* ===== Moldura da foto ===== */
+.moldura {
+  position: relative;
+  margin: 26px auto 22px;
+  width: min(100%, 420px);
+  padding: 22px 10px 10px;          /* espaço no topo para as luzinhas */
+  border: 3px solid var(--dourado);
+  border-radius: var(--raio);
+  background: linear-gradient(160deg, var(--verde-claro), #0a3325);
+  box-shadow: 0 0 0 6px rgba(212, 175, 55, .15), 0 14px 30px rgba(0, 0, 0, .35);
+}
+
+.moldura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--raio) - 8px);
+  border: 2px solid var(--dourado-claro);
+}
+
+/* Gorro de Papai Noel no canto superior esquerdo (fora da foto) */
+.gorro {
+  position: absolute;
+  top: -40px;
+  left: -26px;
+  width: 78px;
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35));
+  pointer-events: none;
+}
+
+/* Luzinhas penduradas no topo da moldura */
+.luzes {
+  position: absolute;
+  top: 2px;
+  left: 44px;
+  right: 14px;
+  height: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-top: 2px solid #2b2b2b;
+  border-radius: 50%/0 0 100% 100%;
+  pointer-events: none;
+}
+.luzes i {
+  width: 9px;
+  height: 13px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--cor, var(--vermelho));
+  box-shadow: 0 0 8px 2px var(--cor, var(--vermelho));
+  animation: piscar 1.6s ease-in-out infinite;
+}
+.luzes i:nth-child(4n + 1) { --cor: #ff4d4d; }
+.luzes i:nth-child(4n + 2) { --cor: var(--dourado-claro); animation-delay: .4s; }
+.luzes i:nth-child(4n + 3) { --cor: #4cd97b; animation-delay: .8s; }
+.luzes i:nth-child(4n + 4) { --cor: #6ec6ff; animation-delay: 1.2s; }
+
+@keyframes piscar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; box-shadow: none; }
+}
+
+/* ===== Telas ===== */
+.tela p { margin: 0 0 12px; }
+
+.destaque {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 6vw, 2rem);
+  color: var(--dourado-claro);
+}
+
+.sub { opacity: .85; }
+
+.aviso {
+  margin: 0 auto 18px;
+  padding: 12px 14px;
+  border: 1px dashed var(--dourado);
+  border-radius: 12px;
+  background: rgba(198, 40, 40, .18);
+  text-align: left;
+}
+.aviso.pequeno { font-size: .9rem; margin-top: 12px; }
+
+.botao {
+  display: inline-block;
+  width: 100%;
+  max-width: 360px;
+  padding: 16px 20px;
+  border: 2px solid var(--dourado);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e53935, var(--vermelho-escuro));
+  color: #fff;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #5e1010, 0 10px 20px rgba(0, 0, 0, .3);
+  transition: transform .08s, box-shadow .08s;
+}
+.botao:hover { filter: brightness(1.07); }
+.botao:active { transform: translateY(4px); box-shadow: 0 2px 0 #5e1010, 0 4px 10px rgba(0, 0, 0, .3); }
+.botao:focus-visible { outline: 3px solid var(--dourado-claro); outline-offset: 3px; }
+
+.sorteado {
+  display: inline-block;
+  margin: 6px 0 16px !important;
+  padding: 10px 26px;
+  border: 3px solid var(--dourado);
+  border-radius: 14px;
+  background: var(--creme);
+  color: var(--vermelho-escuro);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 10vw, 2.8rem);
+  font-weight: 700;
+  word-break: break-word;
+}
+
+/* Animação ligada por js/animacoes.js */
+.anim-revelar { animation: revelar .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes revelar {
+  from { transform: scale(.3) rotate(-6deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.rodape {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: .85rem;
+  opacity: .6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luzes i, .anim-revelar { animation: none; }
+}

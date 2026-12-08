@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b3d2c">
+  <title>Amigo Secreto de Natal 🎄</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main class="cartao">
+    <h1 class="titulo">Amigo Secreto <span>de Natal</span></h1>
+
+    <figure class="moldura" id="moldura">
+      <div class="luzes" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <svg class="gorro" viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M14 78 C 30 30, 70 6, 104 22 C 92 34, 86 52, 90 78 Z" fill="#c62828"/>
+        <path d="M30 62 C 44 34, 70 18, 96 26" stroke="#8e1b1b" stroke-width="3" fill="none" opacity=".45"/>
+        <rect x="6" y="72" width="94" height="20" rx="10" fill="#fdfdfd"/>
+        <circle cx="106" cy="22" r="12" fill="#fdfdfd"/>
+      </svg>
+      <img id="foto" src="assets/fotos/grupo.jpg" width="739" height="745"
+           alt="Foto das participantes do amigo secreto" loading="eager" decoding="async">
+    </figure>
+
+    <section id="tela-carregando" class="tela">
+      <p class="sub">Abrindo seu presente…</p>
+    </section>
+
+    <section id="tela-inicial" class="tela" hidden>
+      <p class="destaque">Ho ho ho! 🎅</p>
+      <p>Pra descobrir quem você tirou, abre o <strong>link pessoal</strong> que você recebeu.</p>
+    </section>
+
+    <section id="tela-ola" class="tela" hidden>
+      <p class="destaque">Fala, <span class="nome-giver"></span>!</p>
+      <div class="aviso" role="note">
+        <strong>⚠️ Atenção:</strong> o nome aparece <strong>uma vez só</strong>.
+        Depois de revelar, <strong>anota ou tira print</strong>, porque se abrir o link de novo ele não aparece mais.
+      </div>
+      <button id="btn-revelar" class="botao" type="button">🎁 Revelar meu amigo secreto</button>
+    </section>
+
+    <section id="tela-revelado" class="tela" hidden aria-live="polite">
+      <p class="sub"><span class="nome-giver"></span>, seu amigo secreto é:</p>
+      <p id="sorteado" class="sorteado"></p>
+      <p class="sub">Anota aí! 📝 E bico fechado, hein? 🤫</p>
+      <p id="aviso-sem-trava" class="aviso pequeno" hidden>
+        Seu navegador não deixou salvar a trava de "uma vez só", então anota agora mesmo.
+      </p>
+    </section>
+
+    <section id="tela-ja-aberto" class="tela" hidden>
+      <p class="destaque">Fala, <span class="nome-giver"></span>!</p>
+      <p>🔒 Esse link já foi aberto neste navegador.</p>
+      <p class="sub">Se você esqueceu quem tirou, fala com quem organizou.</p>
+    </section>
+
+    <section id="tela-erro" class="tela" hidden>
+      <p class="destaque">Ops! 🎄</p>
+      <p id="erro-msg">Esse link não é válido.</p>
+    </section>
+
+    <noscript><p class="aviso">Ativa o JavaScript do navegador pra abrir seu amigo secreto.</p></noscript>
+  </main>
+  <footer class="rodape">Feliz Natal! ✨</footer>
+</body>
+</html>

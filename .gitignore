@@ -1,0 +1,22 @@
+# ===== NUNCA commitar o resultado do sorteio =====
+pares.json
+pares*.json
+!pares.exemplo.json
+links.txt
+links*.txt
+*.links.txt
+sorteio*
+
+# Fotos originais (só a versão comprimida vai pro site)
+assets/fotos/originais/
+originais/
+*.original.*
+*.webp
+*.heic
+*.HEIC
+
+# Diversos
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
