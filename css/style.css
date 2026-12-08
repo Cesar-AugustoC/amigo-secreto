@@ -246,3 +246,52 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .presente.balancando, .presente.abrindo .presente-tampa, .presente.abrindo .presente-caixa { animation: none; }
 }
+
+/* ===== Escolha do nome ===== */
+.lista-nomes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.nome-opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 12px;
+  border: 2px solid var(--dourado);
+  border-radius: 14px;
+  background: rgba(255, 248, 231, .08);
+  color: var(--creme);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .1s, background .1s;
+}
+.nome-opcao:hover:not(:disabled) { background: rgba(212, 175, 55, .22); transform: translateY(-2px); }
+.nome-opcao:focus-visible { outline: 3px solid var(--dourado-claro); outline-offset: 3px; }
+.nome-opcao:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+  border-style: dashed;
+  text-decoration: line-through;
+}
+.nome-opcao small { font-size: .75rem; font-weight: 400; text-decoration: none; }
+
+.botao:disabled { opacity: .7; cursor: wait; }
+
+.botao-link {
+  display: block;
+  margin: 14px auto 0;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--creme);
+  font: inherit;
+  text-decoration: underline;
+  opacity: .8;
+  cursor: pointer;
+}

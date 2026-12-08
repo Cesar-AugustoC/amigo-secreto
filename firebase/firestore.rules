@@ -1,0 +1,35 @@
+rules_version = '2';
+// Regras do amigo secreto. Cole isto em Firebase Console → Firestore → Regras.
+// Se mudar os participantes, atualize a lista em participante() e em js/config.js.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function participante(n) {
+      return n in ['Isabel', 'Julia', 'Mariana', 'Vitoria'];
+    }
+    function escolha(n) {
+      return /databases/$(database)/documents/escolhas/$(n);
+    }
+
+    // Quem já escolheu o nome: todo mundo pode ver; só pode ser criado uma vez.
+    match /escolhas/{nome} {
+      allow get, list: if true;
+      allow create: if participante(nome)
+                    && request.resource.data.keys().hasOnly(['em'])
+                    && request.resource.data.em == request.time;
+      allow update, delete: if false;
+    }
+
+    // O par só pode ser lido nos 10 minutos depois que o nome foi escolhido.
+    // Ninguém consegue listar os pares nem alterar depois de gravados.
+    match /pares/{nome} {
+      allow get: if exists(escolha(nome))
+                 && request.time < get(escolha(nome)).data.em + duration.value(10, 'm');
+      allow create: if participante(nome)
+                    && request.resource.data.keys().hasOnly(['para'])
+                    && participante(request.resource.data.para)
+                    && request.resource.data.para != nome;
+      allow list, update, delete: if false;
+    }
+  }
+}

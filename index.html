@@ -30,21 +30,24 @@
     </figure>
 
     <section id="tela-carregando" class="tela">
-      <p class="sub">Abrindo seu presente…</p>
+      <p class="sub">Carregando… 🎄</p>
     </section>
 
-    <section id="tela-inicial" class="tela" hidden>
-      <p class="destaque">Ho ho ho! 🎅</p>
-      <p>Pra descobrir quem você tirou, abre o <strong>link pessoal</strong> que você recebeu.</p>
+    <section id="tela-escolher" class="tela" hidden>
+      <p class="destaque">Quem é você? 🎅</p>
+      <p class="sub">Toca no seu nome. Cada nome só pode ser escolhido <strong>uma vez</strong>, então escolhe o certo!</p>
+      <div id="lista-nomes" class="lista-nomes"></div>
+      <p id="todos-escolhidos" class="sub" hidden>Todo mundo já escolheu! Se algo deu errado, fala com o Cesar.</p>
     </section>
 
-    <section id="tela-ola" class="tela" hidden>
+    <section id="tela-confirmar" class="tela" hidden>
       <p class="destaque">Fala, <span class="nome-giver"></span>!</p>
       <div class="aviso" role="note">
-        <strong>⚠️ Atenção:</strong> o nome aparece <strong>uma vez só</strong>.
-        Depois de revelar, <strong>anota ou tira print</strong>, porque se abrir o link de novo ele não aparece mais.
+        <strong>⚠️ Atenção:</strong> ao revelar, o nome <strong><span class="nome-giver"></span></strong> fica travado pra todo mundo
+        e o seu amigo secreto aparece <strong>uma vez só</strong>. <strong>Anota ou tira print!</strong>
       </div>
       <button id="btn-revelar" class="botao" type="button">🎁 Revelar meu amigo secreto</button>
+      <button id="btn-voltar" class="botao-link" type="button">Não sou eu, voltar</button>
     </section>
 
     <section id="tela-suspense" class="tela" hidden>
@@ -60,19 +63,20 @@
       <p id="sorteado" class="sorteado"></p>
       <p class="sub">Anota aí! 📝 E bico fechado, hein? 🤫</p>
       <p id="aviso-sem-trava" class="aviso pequeno" hidden>
-        Seu navegador não deixou salvar a trava de "uma vez só", então anota agora mesmo.
+        Seu navegador não deixou salvar no aparelho, então anota agora mesmo.
       </p>
     </section>
 
-    <section id="tela-ja-aberto" class="tela" hidden>
+    <section id="tela-ja-viu" class="tela" hidden>
       <p class="destaque">Fala, <span class="nome-giver"></span>!</p>
-      <p>🔒 Esse link já foi aberto neste navegador.</p>
-      <p class="sub">Se você esqueceu quem tirou, fala com quem organizou.</p>
+      <p>🔒 Você já viu seu amigo secreto neste aparelho.</p>
+      <p class="sub">Esqueceu quem tirou? Fala com o Cesar.</p>
     </section>
 
     <section id="tela-erro" class="tela" hidden>
       <p class="destaque">Ops! 🎄</p>
-      <p id="erro-msg">Esse link não é válido.</p>
+      <p id="erro-msg">Deu um probleminha.</p>
+      <button id="btn-tentar" class="botao" type="button">Tentar de novo</button>
     </section>
 
     <noscript><p class="aviso">Ativa o JavaScript do navegador pra abrir seu amigo secreto.</p></noscript>

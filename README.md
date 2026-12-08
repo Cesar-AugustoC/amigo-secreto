@@ -1,27 +1,28 @@
 # 🎄 Amigo Secreto de Natal
 
-Site estático (HTML/CSS/JS puro) para revelar o amigo secreto por link pessoal, hospedado no GitHub Pages.
+Site estático (HTML/CSS/JS puro) no GitHub Pages, com Firestore (Firebase) como banco.
 
 ## Como funciona
-- Cada pessoa recebe um link `…/#<id>.<dados>.<chave>`. Tudo depois do `#` fica só no navegador (não vai pro servidor).
-- O resultado vai criptografado com AES-GCM; não existe nome sorteado em texto puro no repositório.
-- O nome aparece **uma vez por navegador** (trava em `localStorage`). Aba anônima, outro navegador ou limpar dados permite ver de novo.
+- Um link só pra todo mundo. A pessoa toca no próprio nome, confirma e revela o amigo secreto.
+- Ao revelar, o nome fica **travado pra todo mundo** (coleção `escolhas`).
+- O par (coleção `pares`) só pode ser lido nos **10 minutos** depois da escolha. Ninguém lista os pares, nem altera ou apaga escolhas (regras em `firebase/firestore.rules`).
+- O aparelho guarda só quem a pessoa é e se já viu (nunca o sorteado).
+- Pra liberar um nome escolhido por engano: apague o documento em `escolhas/<nome>` no Firebase Console.
 
-## Gerar os links (local)
-1. Copie `pares.exemplo.json` para `pares.json` e preencha `{ "QuemDá": "QuemRecebe" }`.
-2. `node scripts/gerar-links.mjs` → cria `links.txt`.
-3. **`pares.json` e `links.txt` estão no `.gitignore`. Nunca commite esses arquivos.**
-
-Opções: `--pares arquivo.json`, `--saida arquivo.txt`, `--url https://…`.
+## Configurar
+1. Preencha `FIREBASE` (projectId e apiKey da config web) e `PARTICIPANTES` em `js/config.js`.
+2. Publique `firebase/firestore.rules` em Firestore → Regras (mesma lista de participantes).
+3. Copie `pares.exemplo.json` para `pares.json`, preencha `{ "QuemDá": "QuemRecebe" }` e rode `node scripts/semear-pares.mjs`.
+   **`pares.json` está no `.gitignore`. Nunca commite esse arquivo.**
 
 ## Estrutura
 - `index.html`, `css/style.css`
-- `js/app.js` — fluxo de revelação
-- `js/crypto.js` — criptografia (usada também pelo script)
-- `js/animacoes.js` — ganchos para animações natalinas (`aoCarregar`, `aoRevelar`)
-- `assets/fotos/grupo.jpg` — foto padrão
-- `assets/fotos/fotos.json` — `{ "padrao": "grupo.jpg", "pessoas": { "Nome": "arquivo.jpg" } }` (a chave é quem abre o link)
-- `scripts/gerar-links.mjs` — gera os links
+- `js/app.js` — telas e fluxo
+- `js/banco.js` — Firestore via REST
+- `js/config.js` — Firebase + participantes
+- `js/animacoes.js` — neve, presente abrindo, confete (`aoCarregar`, `antesDeRevelar`, `aoRevelar`)
+- `assets/fotos/grupo.jpg` e `fotos.json` (`{ "padrao": "grupo.jpg", "pessoas": { "Nome": "arquivo.jpg" } }`)
+- `firebase/firestore.rules`, `scripts/semear-pares.mjs`
 
 ## Testar localmente
-`python3 -m http.server 8000` e abra `http://localhost:8000/` (WebCrypto exige https ou localhost).
+`python3 -m http.server 8000` e abra `http://localhost:8000/`.
