@@ -1,6 +1,8 @@
 rules_version = '2';
 // Regras do amigo secreto. Cole isto em Firebase Console → Firestore → Regras.
 // Se mudar os participantes, atualize a lista em participante() e em js/config.js.
+// Este arquivo também traz as regras do amigo secreto de ADM (coleções adm_*),
+// que usa o mesmo projeto Firebase (repositório amigo-secreto-faculdade).
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -29,6 +31,36 @@ service cloud.firestore {
                     && request.resource.data.keys().hasOnly(['para'])
                     && participante(request.resource.data.para)
                     && request.resource.data.para != nome;
+      allow list, update, delete: if false;
+    }
+
+    // ===== Amigo secreto de ADM (repositório amigo-secreto-faculdade) =====
+    function abertura(id) {
+      return /databases/$(database)/documents/adm_aberturas/$(id);
+    }
+
+    // Registro de "link aberto": qualquer um pode conferir um id específico,
+    // só pode ser criado UMA vez, pra um link que existe, com a hora do servidor,
+    // e nunca é alterado nem apagado.
+    match /adm_aberturas/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if exists(/databases/$(database)/documents/adm_links/$(id))
+                    && request.resource.data.keys().hasOnly(['em'])
+                    && request.resource.data.em == request.time;
+      allow update, delete: if false;
+    }
+
+    // Pacote criptografado: só legível nos 10 minutos depois da abertura (autodestruição).
+    // Criação só até a data-limite (pra gravar os links), nunca sobrescreve.
+    match /adm_links/{id} {
+      allow get: if exists(abertura(id))
+                 && request.time < get(abertura(id)).data.em + duration.value(10, 'm');
+      allow create: if request.time < timestamp.date(2026, 12, 21)
+                    && id.size() == 22
+                    && request.resource.data.keys().hasOnly(['dados'])
+                    && request.resource.data.dados is string
+                    && request.resource.data.dados.size() < 1000;
       allow list, update, delete: if false;
     }
   }
