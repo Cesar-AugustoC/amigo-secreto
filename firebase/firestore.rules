@@ -35,32 +35,33 @@ service cloud.firestore {
     }
 
     // ===== Amigo secreto de ADM (repositório amigo-secreto-faculdade) =====
-    function abertura(id) {
-      return /databases/$(database)/documents/adm_aberturas/$(id);
+    // Link geral: a pessoa escolhe o nome, o nome trava, o par aparece uma vez.
+    function participanteAdm(n) {
+      return n in ['Alessandra', 'Cesar', 'Isabel', 'Luiz', 'Mariana', 'Micaella', 'Pedro', 'Vitor'];
+    }
+    function escolhaAdm(n) {
+      return /databases/$(database)/documents/adm_escolhas/$(n);
     }
 
-    // Registro de "link aberto": qualquer um pode conferir um id específico,
-    // só pode ser criado UMA vez, pra um link que existe, com a hora do servidor,
-    // e nunca é alterado nem apagado.
-    match /adm_aberturas/{id} {
-      allow get: if true;
-      allow list: if false;
-      allow create: if exists(/databases/$(database)/documents/adm_links/$(id))
+    // Quem já escolheu o nome: todo mundo pode ver; só pode ser criado uma vez.
+    match /adm_escolhas/{nome} {
+      allow get, list: if true;
+      allow create: if participanteAdm(nome)
                     && request.resource.data.keys().hasOnly(['em'])
                     && request.resource.data.em == request.time;
       allow update, delete: if false;
     }
 
-    // Pacote criptografado: só legível nos 10 minutos depois da abertura (autodestruição).
-    // Criação só até a data-limite (pra gravar os links), nunca sobrescreve.
-    match /adm_links/{id} {
-      allow get: if exists(abertura(id))
-                 && request.time < get(abertura(id)).data.em + duration.value(10, 'm');
+    // O par só pode ser lido nos 10 minutos depois que o nome foi escolhido.
+    // Gravação só até a data-limite e nunca sobrescreve.
+    match /adm_pares/{nome} {
+      allow get: if exists(escolhaAdm(nome))
+                 && request.time < get(escolhaAdm(nome)).data.em + duration.value(10, 'm');
       allow create: if request.time < timestamp.date(2026, 12, 21)
-                    && id.size() == 22
-                    && request.resource.data.keys().hasOnly(['dados'])
-                    && request.resource.data.dados is string
-                    && request.resource.data.dados.size() < 1000;
+                    && participanteAdm(nome)
+                    && request.resource.data.keys().hasOnly(['para'])
+                    && participanteAdm(request.resource.data.para)
+                    && request.resource.data.para != nome;
       allow list, update, delete: if false;
     }
   }
